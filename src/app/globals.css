@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface: #F1F0EC;
+    --surface-raised: #F6F5F1;
+    --border-color: #D9D8D2;
+    --text: #1F2433;
+    --text-muted: #5B6B70;
+    --soft-highlight: #FFFFFF;
+    --soft-shadow: rgba(120, 130, 135, 0.35);
+
+    --accent-color: #C49672;
+    --accent-text: #8A5A33;
+    --accent-on-fill: #1F2433;
+
+    --status-ontrack: #5A8C78;
+    --status-ontrack-text: #2F5B4A;
+    --status-attention: #D4A24C;
+    --status-attention-text: #745012;
+    --status-overdue: #A85C4A;
+    --status-overdue-text: #7D3B2C;
+
+    --shadow-raised: 4px 4px 10px var(--soft-shadow), -3px -3px 8px var(--soft-highlight);
+    --shadow-raised-sm: 3px 3px 7px var(--soft-shadow), -2px -2px 5px var(--soft-highlight);
+    --shadow-inset: inset 3px 3px 6px var(--soft-shadow), inset -2px -2px 5px var(--soft-highlight);
+    --shadow-inset-sm: inset 2px 2px 4px var(--soft-shadow), inset -2px -2px 4px var(--soft-highlight);
+    --shadow-accent: 3px 3px 8px var(--soft-shadow), -2px -2px 6px var(--soft-highlight);
+  }
+
+  .dark {
+    --surface: #17181A;
+    --surface-raised: #1F2022;
+    --border-color: #2E3033;
+    --text: #ECEBE8;
+    --text-muted: #9A9A96;
+    --soft-highlight: rgba(255, 255, 255, 0.05);
+    --soft-shadow: rgba(0, 0, 0, 0.5);
+
+    --accent-color: #C49672;
+    --accent-text: #C49672;
+    --accent-on-fill: #17181A;
+
+    --status-ontrack: #5A8C78;
+    --status-ontrack-text: #8CC4AD;
+    --status-attention: #D4A24C;
+    --status-attention-text: #E5BD72;
+    --status-overdue: #A85C4A;
+    --status-overdue-text: #DF9482;
+
+    --shadow-raised: 4px 4px 10px var(--soft-shadow), -3px -3px 8px var(--soft-highlight);
+    --shadow-raised-sm: 3px 3px 7px var(--soft-shadow), -2px -2px 5px var(--soft-highlight);
+    --shadow-inset: inset 3px 3px 6px var(--soft-shadow), inset -2px -2px 5px var(--soft-highlight);
+    --shadow-inset-sm: inset 2px 2px 4px var(--soft-shadow), inset -1px -1px 4px var(--soft-highlight);
+    --shadow-accent: 3px 3px 8px var(--soft-shadow), -2px -2px 5px var(--soft-highlight);
+  }
+
+  * {
+    border-color: var(--border-color);
+  }
+
+  html {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: var(--font-public-sans), system-ui, sans-serif;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .surface-raised {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-raised);
+  }
+
+  .surface-raised-sm {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-raised-sm);
+  }
+
+  .surface-inset {
+    background-color: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-inset);
+  }
+
+  .surface-inset-sm {
+    background-color: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-inset-sm);
+  }
+
+  .soft-press {
+    transition-property: box-shadow, transform, opacity;
+    transition-duration: 140ms;
+    transition-timing-function: ease-out;
+  }
+
+  .soft-press:active {
+    box-shadow: var(--shadow-inset-sm);
+    transform: translateY(1px);
+  }
+
+  .soft-chip {
+    border-radius: 999px;
+    box-shadow: var(--shadow-raised-sm);
+  }
+
+  .soft-chip-inset {
+    border-radius: 999px;
+    box-shadow: var(--shadow-inset-sm);
+  }
+
+  .tabular-nums-inr {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
